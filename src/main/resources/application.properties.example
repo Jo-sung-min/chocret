@@ -1,0 +1,15 @@
+# ===================================
+# application.properties 설정 예시
+# 이 파일을 복사하여 application-local.properties를 만들고
+# 실제 값을 입력하세요.
+# ===================================
+
+# DB 서버 URL
+DB_URL=jdbc:mysql://localhost:3306/chocret?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+
+# DB 사용자명
+DB_USERNAME=root
+
+# DB 비밀번호 (실제 비밀번호 입력)
+DB_PASSWORD=your_password_here
+
