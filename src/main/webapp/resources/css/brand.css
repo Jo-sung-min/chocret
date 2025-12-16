@@ -1,0 +1,245 @@
+/**
+ * brand.css
+ * 브랜드 소개 페이지 전용 스타일
+ */
+
+/* Hero Section - 브랜드 페이지 배너 */
+.brand-hero {
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c2a 50%, #6b3a3a 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.brand-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+}
+
+.brand-hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Brand Section */
+.brand-section {
+    padding: 20px 0 60px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #4a2c2a;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #8B4513, #D2691E);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* Brand Grid - 브랜드 카드 그리드 */
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 35px;
+    padding: 20px 0;
+}
+
+/* Brand Card - 브랜드 카드 */
+.brand-card {
+    position: relative;
+    height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.brand-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Brand Card Link - 카드 전체를 감싸는 링크 */
+.brand-card-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Brand Card Thumbnail - 썸네일 영역 */
+.brand-card-thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #d4a574 0%, #c4956a 50%, #b8865a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.brand-card:hover .brand-card-thumbnail {
+    filter: brightness(0.7);
+}
+
+.brand-card-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease;
+}
+
+.brand-card:hover .brand-card-icon {
+    transform: scale(1.1);
+}
+
+.brand-card-name {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2c1810;
+    letter-spacing: 3px;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Brand Card Overlay - 호버 시 올라오는 설명 영역 */
+.brand-card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 0%, rgba(44, 24, 16, 0.95) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    transform: translateY(70%);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.brand-card:hover .brand-card-overlay {
+    transform: translateY(0);
+}
+
+.brand-card-overlay-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.2s ease 0.1s;
+}
+
+.brand-card:hover .brand-card-overlay-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.brand-card-description {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.2s ease 0.2s;
+}
+
+.brand-card:hover .brand-card-description {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* View More Button */
+.brand-card-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #D2691E, #CD853F);
+    color: white;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.2s ease 0.1s;
+}
+
+.brand-card:hover .brand-card-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.brand-card-btn:hover {
+    background: linear-gradient(135deg, #CD853F, #D2691E);
+    box-shadow: 0 5px 15px rgba(210, 105, 30, 0.4);
+}
+
+/* Responsive - 반응형 */
+@media (max-width: 768px) {
+    .brand-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .brand-hero p {
+        font-size: 1rem;
+    }
+    
+    .brand-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .brand-card {
+        height: 350px;
+    }
+    
+    .brand-card-icon {
+        font-size: 4rem;
+    }
+    
+    .brand-card-name {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-hero {
+        padding: 50px 15px;
+    }
+    
+    .brand-hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .brand-card {
+        height: 320px;
+    }
+    
+    .brand-card-overlay {
+        padding: 20px;
+    }
+    
+    .brand-card-description {
+        font-size: 0.9rem;
+    }
+}
+

@@ -1,0 +1,180 @@
+/**
+ * main.css
+ * 메인 페이지 전용 스타일
+ */
+
+/* Hero Section - 메인 배너 영역 */
+.hero-section {
+    background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #CD853F 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    margin-bottom: 50px;
+    border-radius: 0 0 50px 50px;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-section p {
+    font-size: 1.3rem;
+    opacity: 0.95;
+}
+
+/* Chocolate Section - 초콜릿 목록 섹션 */
+.chocolate-section {
+    padding: 20px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #4a2c2a;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #8B4513, #D2691E);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* Chocolate Grid - 초콜릿 카드 그리드 */
+.chocolate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+}
+
+/* Chocolate Card - 초콜릿 카드 */
+.chocolate-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.chocolate-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(139, 69, 19, 0.2);
+}
+
+.chocolate-card-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #d4a574 0%, #c4956a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+.chocolate-card-body {
+    padding: 25px;
+}
+
+.chocolate-card-name {
+    font-size: 1.4rem;
+    color: #4a2c2a;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.chocolate-card-price {
+    font-size: 1.6rem;
+    color: #D2691E;
+    font-weight: bold;
+}
+
+.chocolate-card-price::before {
+    content: '₩';
+    font-size: 1rem;
+    margin-right: 2px;
+}
+
+/* Empty State - 데이터 없을 때 */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #888;
+}
+
+.empty-state-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.empty-state p {
+    font-size: 1rem;
+}
+
+/* Info Box - 정보 박스 */
+.info-box {
+    background: linear-gradient(135deg, #fff9f0 0%, #fff5e6 100%);
+    border: 2px solid #f0e0c0;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.info-box h3 {
+    color: #8B4513;
+    margin-bottom: 15px;
+}
+
+.info-box p {
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Responsive - 반응형 */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-section p {
+        font-size: 1.1rem;
+    }
+    
+    .chocolate-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 50px 15px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .chocolate-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
