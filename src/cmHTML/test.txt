@@ -1,5 +1,6 @@
-sdjflskdfjlk
+asdfasdf
 
+여기다 생성
 참고용
 로컬세팅
 1.  git init  : .git 숨김폴더로 너 프로젝트 구조 github 에 올릴수있게 만들어주는 명령어
@@ -17,25 +18,6 @@ sdjflskdfjlk
 2. git commit -m '20251221 커밋'
 
 3. git push -u origin https://github.com/Jo-sung-min/chocret.git
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 1. 운세사이트 하나 만들어서 포트폴리오 올려보기
