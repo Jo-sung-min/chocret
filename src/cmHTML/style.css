@@ -1,0 +1,149 @@
+/* 초기화 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Pretendard', -apple-system, sans-serif; background-color: #fcfcfc; color: #333; }
+a { text-decoration: none; color: inherit; }
+li { list-style: none; }
+
+/* 1. 헤더 스타일 */
+.header {
+    width: 100%; height: 80px; background: #fff;
+    border-bottom: 1px solid #eee;
+    display: flex; justify-content: center;
+    position: sticky; top: 0; z-index: 1000; /* 헤더도 상단 고정 */
+}
+.header-inner {
+    width: 95%; height: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.left-group { display: flex; align-items: center; gap: 120px; }
+.logo { font-size: 20px; font-weight: bold; color: #ffd400; text-shadow: 1px 1px 0 #000; }
+.gnb a { margin-right: 35px; color: #666; font-size: 18px; }
+.gnb a:hover {color: #000;}
+.gnb a.active { color: #000; border-bottom: 3px solid #000; padding-bottom: 23px; font-weight: 600;}
+
+.right-group { display: flex; align-items: center; gap: 15px; }
+.search-box {
+    background: #f5f5f5; padding: 10px 20px; border-radius: 25px;
+    display: flex; align-items: center; width: 250px;
+}
+.search-box input { border: none; background: transparent; margin-left: 10px; outline: none; width: 100%; }
+.login-btn {
+    background: #ffd400; border: none; padding: 8px 20px;
+    border-radius: 20px; font-weight: bold; cursor: pointer;
+}
+
+/* 2. 레이아웃 컨테이너 */
+.container {
+    width: 100%; margin: 0 auto;
+    display: flex; /* Flexbox로 좌우 배치 */
+    position: relative;
+}
+
+/* 3. 사이드바 (핵심: Sticky 고정) */
+.sidebar {
+    width: 260px;
+    /* 헤더 높이(70px)만큼 띄우고 고정 */
+    position: sticky;
+    top: 70px;
+    height: calc(100vh - 70px); /* 화면 전체 높이에서 헤더 뺌 */
+    overflow-y: auto; /* 내용이 길면 사이드바 내부에서만 스크롤 */
+    border-right: 1px solid #eee;
+    background: #fff;
+    padding: 30px 20px 30px 0; /* 우측 여백 줄임 */
+}
+
+/* 사이드바 내부 내용을 위/아래로 찢기 위해 Flex 사용 */
+.sidebar-content {
+    min-height: 100%;
+    display: flex; flex-direction: column; justify-content: space-between;
+}
+
+/* 스크롤바 숨기기 (깔끔하게) */
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-thumb { background: #eee; border-radius: 10px; }
+
+/* 메뉴 스타일 */
+.menu-title { font-size: 14px; color: #999; margin-bottom: 15px; cursor: pointer; }
+.menu-list li {
+    padding: 12px 10px; font-size: 16px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    border-radius: 8px;
+}
+.menu-list li:hover { background-color: #f5f5f5; }
+.menu-list .icon { margin-right: 10px; }
+.menu-list .arrow { color: #ddd; font-size: 12px; }
+
+/* 푸터 정보 스타일 */
+.sidebar-footer { margin-top: 50px; font-size: 11px; color: #999; line-height: 1.5; }
+.sns-icons { display: flex; gap: 10px; font-size: 18px; margin-bottom: 20px; color: #ccc; }
+.company-info p { margin-bottom: 5px; }
+.policy-links { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 10px; color: #666; font-weight: bold;}
+.lang-select {
+    margin-bottom: 15px; padding: 5px 10px; border: 1px solid #eee;
+    display: inline-block; border-radius: 5px; cursor: pointer;
+}
+.copyright { color: #ccc; margin-top: 10px; }
+
+
+/* 4. 메인 콘텐츠 */
+.main-content {
+    flex: 1; /* 남은 공간 차지 */
+    padding: 40px 0 40px 40px;
+    overflow: hidden; /* 가로 스크롤 방지 */
+}
+
+/* 배너 영역 */
+.banner-section {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 30px;
+}
+.banner-wrapper { display: flex; gap: 20px; width: 100%; overflow: hidden; }
+.banner-card {
+    min-width: 300px; height: 380px; border-radius: 20px; position: relative;
+    overflow: hidden; color: white; flex-shrink: 0;
+}
+/* 가운데 카드 강조 (예시) */
+.banner-card.main { width: 340px; }
+.img-placeholder {
+    width: 100%; height: 60%; background: rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5);
+}
+.text-content { padding: 20px; text-align: center; }
+.text-content h3 { font-size: 22px; margin-bottom: 10px; line-height: 1.3; }
+.text-content .tag {
+    background: rgba(255,255,255,0.2); padding: 5px 10px;
+    border-radius: 15px; font-size: 12px;
+}
+.slide-btn {
+    position: absolute; width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; border: 1px solid #eee; cursor: pointer; z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.prev { left: -20px; }
+.next { right: -20px; }
+
+/* CTA 버튼 */
+.cta-area { text-align: center; margin-bottom: 60px; position: relative; top: -25px; }
+.cta-btn {
+    background: #ffd400; border: none; padding: 12px 30px;
+    border-radius: 25px; font-weight: bold; font-size: 15px; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 212, 0, 0.4);
+}
+
+/* 그리드 섹션 */
+.grid-section h2 { font-size: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+.view-all { font-size: 14px; color: #999; font-weight: normal; cursor: pointer; }
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4열 배치 */
+    gap: 20px;
+}
+.skill-item { cursor: pointer; }
+.skill-item .thumbnail {
+    width: 100%; aspect-ratio: 1/1; background: #e0e0e0;
+    border-radius: 12px; margin-bottom: 12px;
+}
+.skill-item .sub-txt { font-size: 11px; color: #888; display: block; margin-bottom: 5px; }
+.skill-item h4 { font-size: 15px; line-height: 1.4; color: #333; margin-bottom: 5px; }
+.skill-item .rating { font-size: 12px; color: #ffd400; font-weight: bold; }

@@ -1,10 +1,760 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>Tit22222le</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hellobot - SKILL STORE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+            background: #F8F9FA;
+            color: #333;
+        }
+        
+        header {
+            background: white;
+            border-bottom: 1px solid #E9ECEF;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1850px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #FFE500;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        
+        .logo-sub {
+            font-size: 10px;
+            color: #868E96;
+            font-weight: 400;
+        }
+        
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #495057;
+            font-weight: 500;
+            padding: 20px 0;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            color: #000;
+        }
+        
+        nav a.active {
+            color: #000;
+            font-weight: 800;
+            border-bottom-color: #000;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ADB5BD;
+            font-size: 14px;
+        }
+        
+        .btn-store {
+            padding: 8px 16px;
+            background: white;
+            color: #000;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .btn-login {
+            padding: 10px 22px;
+            background: #FFE500;
+            border: none;
+            border-radius: 30px;
+            color: #333;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .sidebar {
+            width: 200px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-title {
+            font-size: 14px;
+            color: #868E96;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            text-decoration: none;
+            color: #495057;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .sidebar-menu a:hover {
+            background: #F1F3F5;
+            color: #333;
+        }
+        
+        .sidebar-menu a.active {
+            background: #FFF5CC;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding-bottom: 60px;
+        }
+        
+        .slider {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            height: 400px;
+        }
+        
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            border-radius: 20px;
+        }
+        
+        .slide:nth-child(1) {
+            background: linear-gradient(135deg, #B4E7CE 0%, #D4F1E3 100%);
+        }
+        
+        .slide:nth-child(2) {
+            background: linear-gradient(135deg, #FFB4B4 0%, #FFD4D4 100%);
+        }
+        
+        .slide:nth-child(3) {
+            background: linear-gradient(135deg, #7B68EE 0%, #9B88FF 100%);
+        }
+        
+        .slide-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .slide-text {
+            flex: 1;
+        }
+        
+        .slide-price {
+            font-size: 14px;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+        
+        .slide-price .original {
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+        
+        .slide-price .discount {
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .slide-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        .slide-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .feature-box {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .feature-label {
+            color: #20C997;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .slide-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .slide-image img {
+            max-width: 300px;
+            border-radius: 16px;
+        }
+        
+        .slide-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FF1F8D;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 31, 141, 0.3);
+        }
+        
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        .slider-nav.prev {
+            left: 20px;
+        }
+        
+        .slider-nav.next {
+            right: 20px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-more {
+            color: #868E96;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 16px;
+        }
+        
+        .card-author {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #868E96;
+            margin-bottom: 8px;
+        }
+        
+        .card-author img {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .card-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+        
+        .rating-star {
+            color: #FFD43B;
+        }
+        
+        .rating-count {
+            color: #868E96;
+        }
+        
+        .card-price {
+            color: #868E96;
+            font-size: 13px;
+        }
+        
+        footer {
+            background: #F8F9FA;
+            border-top: 1px solid #E9ECEF;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #495057;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        
+        .footer-info {
+            font-size: 12px;
+            color: #868E96;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #E9ECEF;
+            border-radius: 50%;
+            color: #495057;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+            }
+            
+            .sidebar-section {
+                margin-right: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 12px;
+            }
+            
+            .slide-content {
+                flex-direction: column;
+            }
+            
+            nav {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                
+                <div class="logo-text">
+                    <img src="img/img-hellobotlogo-large.svg" alt="">
+                </div>
+            </a>
+            
+            <nav>
+                <a href="#">친구</a>
+                <a href="#" class="active">스킬</a>
+                <a href="#">채팅</a>
+                <a href="#">무료</a>
+                <a href="#">리뷰</a>
+                <a href="#">기획전</a>
+            </nav>
+            
+            <div class="header-right">
+                <div class="search-box">
+                     <span>검색어를 입력해 주세요</span>
+                </div>
+                <a href="#" class="btn-store">아무개</a>
+                <button class="btn-login">로그인</button>
+            </div>
+        </div>
+    </header>
 
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">미사용 스킬 ›</div>
+            </div>
+            
+            <div class="sidebar-section">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active">🔮 신년운세</a></li>
+                    <li><a href="#">🎋 사주</a></li>
+                    <li><a href="#">🃏 타로</a></li>
+                    <li><a href="#">⭐ 솔로·연애운</a></li>
+                    <li><a href="#">💑 연애운·궁합</a></li>
+                    <li><a href="#">💎 이벤·재물</a></li>
+                    <li><a href="#">🔶 꿈사랑·썰</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="slider">
+                <div class="slides">
+                    <div class="slide">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <div class="slide-price">
+                                    <span class="original">20,250원</span>
+                                    <span class="discount">18,000원</span>
+                                </div>
+                                <h2 class="slide-title">2직업<br>6년<br>운과 함께온</h2>
+                                <div class="slide-features">
+                                    <div class="feature-box">
+                                        <div class="feature-label">26년의 기록</div>
+                                        내 직업별 출하되는 기회의 리 지식업 연생의 연령도
+                                    </div>
+                                    <div class="feature-box">
+                                        <div class="feature-label">26년의 평가</div>
+                                        똘용은 자신은 무아 전대화 물질은 시켜도 무명하고를 미혼
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23ddd' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%23999' font-size='24'%3E사주팔자%3C/text%3E%3C/svg%3E" alt="운세">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <div class="slide-price">
+                                    <span class="original">20,250원</span>
+                                    <span class="discount">18,000원</span>
+                                </div>
+                                <h2 class="slide-title">2사함<br>6년<br>운과 위연운</h2>
+                                <div class="slide-features">
+                                    <div class="feature-box">
+                                        <div class="feature-label">26년의 기록</div>
+                                        만남과 소문생오는 모든 인의한 것보 한 공자 시반여 시례
+                                    </div>
+                                    <div class="feature-box">
+                                        <div class="feature-label">26년의 평가</div>
+                                        산전에 이류는 하는 성애하는 수치에 조기의 가년 사진
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23ddd' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%23999' font-size='24'%3E사함운세%3C/text%3E%3C/svg%3E" alt="운세">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <div class="slide-price">
+                                    <span class="discount">22,500원</span>
+                                </div>
+                                <h2 class="slide-title">💜 헤어진 X와 💜<br>재회할 수 있을까?</h2>
+                                <div class="slide-features">
+                                    <div class="feature-box">
+                                        <div class="feature-label">재회 가능성</div>
+                                        배우와 트 다른 일의에 느혀러는
+                                    </div>
+                                    <div class="feature-box">
+                                        <div class="feature-label">연락 출현성</div>
+                                        난지 연락합니 그가 고대를 늘 안 있건
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23ddd' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%23999' font-size='24'%3E연애운세%3C/text%3E%3C/svg%3E" alt="운세">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="slider-nav prev" onclick="moveSlide(-1)">‹</button>
+                <button class="slider-nav next" onclick="moveSlide(1)">›</button>
+                <button class="slide-btn">💛 26년 사랑 찾기 💛</button>
+            </div>
+
+            <section>
+                <div class="section-header">
+                    <h2 class="section-title">🆕 신규 스킬 추천</h2>
+                    <a href="#" class="section-more">모두 보기</a>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200'%3E%3Crect fill='%23FF6B9D' width='260' height='200'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='16' font-weight='bold'%3E2026 신년 결혼운%3C/text%3E%3C/svg%3E" alt="신년운세">
+                        <div class="card-content">
+                            <div class="card-author">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle fill='%23ddd' cx='10' cy='10' r='10'/%3E%3C/svg%3E" alt="">
+                                미디어 by 박영희 철학관
+                            </div>
+                            <div class="card-title">2026 신년 결혼운: 내 인생 최고의 배우자는?</div>
+                            <div class="card-rating">
+                                <span class="rating-star">⭐ 4.9</span>
+                                <span class="rating-count">조회 수 500+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200'%3E%3Crect fill='%23FFB4C8' width='260' height='200'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='16' font-weight='bold'%3E2026년 축잡계 애정운%3C/text%3E%3C/svg%3E" alt="애정운">
+                        <div class="card-content">
+                            <div class="card-author">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle fill='%23ddd' cx='10' cy='10' r='10'/%3E%3C/svg%3E" alt="">
+                                미디어 by 인연 사주철 대치, 미담철관
+                            </div>
+                            <div class="card-title">2026년 축잡계 애정운 🐷</div>
+                            <div class="card-rating">
+                                <span class="rating-star">⭐ 4.9</span>
+                                <span class="rating-count">조회 수 500+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200'%3E%3Crect fill='%234A5568' width='260' height='200'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='16' font-weight='bold'%3E2026 신년 직업·재물운%3C/text%3E%3C/svg%3E" alt="재물운">
+                        <div class="card-content">
+                            <div class="card-author">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle fill='%23ddd' cx='10' cy='10' r='10'/%3E%3C/svg%3E" alt="">
+                                미디어 by 박영희 철학관
+                            </div>
+                            <div class="card-title">2026 신년 직업·재물운: 커리어/현물/부업·사업</div>
+                            <div class="card-rating">
+                                <span class="rating-star">⭐ 4.9</span>
+                                <span class="rating-count">조회 수 500+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200'%3E%3Crect fill='%23C85A7E' width='260' height='200'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='16' font-weight='bold'%3E2026 신년 애정운%3C/text%3E%3C/svg%3E" alt="애정운">
+                        <div class="card-content">
+                            <div class="card-author">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle fill='%23ddd' cx='10' cy='10' r='10'/%3E%3C/svg%3E" alt="">
+                                미디어 by 박영희 철학관
+                            </div>
+                            <div class="card-title">2026 신년 애정운: 연애/재회/미혼/기혼</div>
+                            <div class="card-rating">
+                                <span class="rating-star">⭐ 4.9</span>
+                                <span class="rating-count">조회 수 500+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">📷</a>
+                <a href="#">📝</a>
+                <a href="#">🐦</a>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">개인정보 취급방침</a>
+                <a href="#">서비스 이용약관</a>
+                <a href="#">결제취소환불</a>
+                <a href="#">공정거래 공정사항</a>
+            </div>
+            
+            <div class="footer-info">
+                주식회사 디뎀파트너스 | 대표 신재형<br>
+                사업자등록번호 572870-3482 | 통신판매신고 2025-서울강남-00606<br>
+                서울특별시 강남구 테헤란로 431<br>
+                58006서울특별시, 서스토프리타이밍디스에디(소프터워)))<br>
+                연락처 02-562-0097<br><br>
+                
+                <a href="#">🌐 한국어 ▼</a><br><br>
+                
+                Copyright DLT Partners Inc. 2025.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelector('.slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // 자동 슬라이드
+        setInterval(() => {
+            moveSlide(1);
+        }, 5000);
+    </script>
 </body>
 </html>
