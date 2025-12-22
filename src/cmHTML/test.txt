@@ -1,4 +1,42 @@
-여기다 생성
+sdjflskdfjlk
+
+참고용
+로컬세팅
+1.  git init  : .git 숨김폴더로 너 프로젝트 구조 github 에 올릴수있게 만들어주는 명령어
+
+
+// ex )  D:\projectT\workspace\chocret-api
+2. git add . : 현재위치
+3. git commit -m '20251221 커밋'
+
+// 원격저장소
+// 같이 할려면
+0. git pull
+
+1. git add . : 현재위치
+2. git commit -m '20251221 커밋'
+
+3. git push -u origin https://github.com/Jo-sung-min/chocret.git
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 1. 운세사이트 하나 만들어서 포트폴리오 올려보기
     - html css js 제이쿼리 사용해서 (같이)
